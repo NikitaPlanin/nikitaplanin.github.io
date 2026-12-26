@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nikita Planin – služby testování softwaru, webových aplikací a počítačových her.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Nikita Planin | Software & Game Testing</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2d; --panel2: #172238; --text: #eef3ff;
+      --muted: #a7b3ca; --accent: #7c9cff; --accent2: #61e6c2;
+      --line: rgba(255,255,255,.1); --radius: 20px; --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 80% 5%, rgba(87,119,255,.16), transparent 28rem),
+        radial-gradient(circle at 0% 40%, rgba(65,225,190,.08), transparent 25rem), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display:flex; gap:26px; align-items:center; color:var(--muted); font-size:.94rem; }
+    .navlinks a:hover { color:var(--text); }
+    .menu { display:none; border:1px solid var(--line); color:var(--text); background:var(--panel); padding:9px 12px; border-radius:10px; }
+    .hero { padding: 104px 0 90px; display:grid; grid-template-columns: 1.35fr .65fr; gap:60px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; color:var(--accent2); text-transform:uppercase; letter-spacing:.13em; font-size:.76rem; font-weight:800; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--accent2); box-shadow:0 0 16px var(--accent2); }
+    h1 { font-size:clamp(2.8rem, 6vw, 5.3rem); line-height:1.02; letter-spacing:-.065em; margin:20px 0; }
+    h1 span { color:var(--accent); }
+    .lead { max-width:650px; color:var(--muted); font-size:1.12rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 20px; border-radius:12px; font-weight:750; transition:.2s; border:1px solid var(--line); }
+    .btn.primary { background:var(--accent); color:#081126; border-color:var(--accent); }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .hero-card { background:linear-gradient(145deg, rgba(124,156,255,.18), rgba(97,230,194,.06)), var(--panel); border:1px solid var(--line); border-radius:28px; padding:28px; box-shadow:0 25px 80px rgba(0,0,0,.25); }
+    .code-top { display:flex; gap:7px; margin-bottom:28px; }
+    .code-top i { width:9px; height:9px; display:block; border-radius:50%; background:#ff7c87; }
+    .code-top i:nth-child(2) { background:#ffd36e; } .code-top i:nth-child(3) { background:#61e6c2; }
+    .code { color:#b9c9e8; font: .9rem/2.1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .code .blue { color:#8caaff; } .code .green { color:#61e6c2; } .code .pink { color:#e7a4ff; }
+    section { padding:78px 0; }
+    .section-head { max-width:690px; margin-bottom:34px; }
+    .kicker { color:var(--accent2); font-weight:800; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; }
+    h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.045em; line-height:1.1; margin:12px 0; }
+    .section-head p, .muted { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:25px; }
+    .icon { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:rgba(124,156,255,.13); color:var(--accent); font-size:1.3rem; margin-bottom:18px; }
+    h3 { margin:0 0 9px; font-size:1.13rem; }
+    .card p { color:var(--muted); margin:0; font-size:.95rem; }
+    .process { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:step; }
+    .step { padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); }
+    .step:before { counter-increment:step; content:"0" counter(step); color:var(--accent); font-weight:850; font-size:1.4rem; display:block; margin-bottom:20px; }
+    .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:45px; align-items:start; }
+    .about-box { border:1px solid var(--line); background:linear-gradient(150deg,var(--panel2),var(--panel)); border-radius:24px; padding:30px; }
+    .tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+    .tag { border:1px solid var(--line); border-radius:99px; padding:7px 12px; color:#c7d3e9; font-size:.84rem; }
+    .notice { margin-top:18px; padding:14px 16px; border-left:3px solid var(--accent2); background:rgba(97,230,194,.07); color:var(--muted); border-radius:0 10px 10px 0; font-size:.9rem; }
+    .contact { display:grid; grid-template-columns:.9fr 1.1fr; gap:35px; }
+    .contact-panel { background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:28px; }
+    .contact-item { padding:14px 0; border-bottom:1px solid var(--line); }
+    .contact-item:last-child { border:0; }
+    .contact-item small { color:var(--muted); display:block; }
+    form { display:grid; gap:13px; }
+    label { font-size:.9rem; font-weight:700; }
+    input, textarea { width:100%; margin-top:6px; padding:13px 14px; color:var(--text); background:#0c1426; border:1px solid var(--line); border-radius:11px; font:inherit; outline:none; }
+    input:focus, textarea:focus { border-color:var(--accent); }
+    textarea { min-height:125px; resize:vertical; }
+    .form-note { color:var(--muted); font-size:.82rem; margin:0; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.88rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:850px) {
+      .hero, .about, .contact { grid-template-columns:1fr; }
+      .hero { padding-top:75px; gap:35px; }
+      .grid { grid-template-columns:repeat(2,1fr); }
+      .process { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:600px) {
+      .wrap { width:min(100% - 30px, var(--max)); }
+      .menu { display:block; }
+      .navlinks { display:none; position:absolute; top:76px; left:0; right:0; padding:18px 22px; background:#0d1426; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      .navlinks.open { display:flex; }
+      .grid, .process { grid-template-columns:1fr; }
+      section { padding:60px 0; }
+      .hero { padding:65px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">NIKITA<span>.</span></a>
+    <button class="menu" id="menuButton" aria-label="Otevřít navigaci" aria-expanded="false">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#sluzby">Služby</a><a href="#postup">Jak pracuji</a><a href="#omne">O mně</a><a href="#kontakt">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Software & Game Testing</div>
+      <h1>Najdu chyby.<br><span>Vyladím zážitek.</span></h1>
+      <p class="lead">Jmenuji se Nikita Planin a nabízím pečlivé testování webových stránek, aplikací a počítačových her. Pomáhám odhalit problémy dříve, než se dostanou k vašim uživatelům nebo hráčům.</p>
+      <div class="actions">
+        <a class="btn primary" href="#kontakt">Domluvit spolupráci ↗</a>
+        <a class="btn" href="#sluzby">Prohlédnout služby</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Ukázka testovacího reportu">
+      <div class="code-top"><i></i><i></i><i></i></div>
+      <div class="code">
+        <div><span class="pink">const</span> tester = {</div>
+        <div>&nbsp;&nbsp;name: <span class="green">"Nikita Planin"</span>,</div>
+        <div>&nbsp;&nbsp;focus: <span class="green">"Quality"</span>,</div>
+        <div>&nbsp;&nbsp;testing: [</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="blue">"Websites"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="blue">"Software"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="blue">"Video games"</span></div>
+        <div>&nbsp;&nbsp;],</div>
+        <div>&nbsp;&nbsp;result: <span class="green">"Better experience"</span></div>
+        <div>};</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="sluzby">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Co nabízím</div>
+        <h2>Testování, které dává smysl.</h2>
+        <p>Zaměřuji se na praktické ověření funkčnosti, použitelnosti a celkového dojmu z produktu. Rozsah testování vždy přizpůsobím projektu.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon">⌘</div><h3>Testování webů</h3><p>Kontrola webových stránek, odkazů, formulářů, navigace a zobrazení na různých velikostech obrazovky.</p></article>
+        <article class="card"><div class="icon">⚙</div><h3>Testování softwaru</h3><p>Ověření základních funkcí aplikací, hledání chyb a kontrola, zda se program chová podle očekávání.</p></article>
+        <article class="card"><div class="icon">🎮</div><h3>Game testing</h3><p>Hraní testovacích verzí, kontrola herních mechanik, ovládání, uživatelského rozhraní a hlášení nalezených problémů.</p></article>
+        <article class="card"><div class="icon">✓</div><h3>Funkční testování</h3><p>Kontrola konkrétních scénářů a ověření, že jednotlivé části produktu správně fungují.</p></article>
+        <article class="card"><div class="icon">◉</div><h3>UX a použitelnost</h3><p>Zpětná vazba na přehlednost, ovládání a srozumitelnost produktu z pohledu běžného uživatele.</p></article>
+        <article class="card"><div class="icon">▤</div><h3>Bug reporty</h3><p>Přehledné zaznamenání nalezených chyb včetně kroků k jejich reprodukci, očekávaného a skutečného výsledku.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="postup">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Spolupráce</div>
+        <h2>Jednoduchý postup od zadání po výstup.</h2>
+        <p>Každý projekt začíná domluvou na cíli a rozsahu. Poté testuji a předám srozumitelné výsledky.</p>
+      </div>
+      <div class="process">
+        <div class="step"><h3>Úvodní domluva</h3><p class="muted">Probereme produkt, cíle, termín a rozsah testování.</p></div>
+        <div class="step"><h3>Testování</h3><p class="muted">Procházím domluvené scénáře a ověřuji chování produktu.</p></div>
+        <div class="step"><h3>Evidence chyb</h3><p class="muted">Zaznamenám problémy a doplním kroky k jejich opakování.</p></div>
+        <div class="step"><h3>Předání výsledků</h3><p class="muted">Obdržíte přehledný report a případnou zpětnou vazbu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="omne">
+    <div class="wrap about">
+      <div>
+        <div class="kicker">O mně</div>
+        <h2>Nikita Planin</h2>
+        <p class="muted">Tester softwaru a počítačových her</p>
+      </div>
+      <div class="about-box">
+        <h3>Pečlivost, logické myšlení a pohled uživatele.</h3>
+        <p class="muted">Zajímám se o technologie, software a herní prostředí. Při testování se soustředím na detail, systematický postup a jasnou komunikaci. Mým cílem je dodat užitečnou zpětnou vazbu, podle které lze produkt zlepšit.</p>
+        <div class="tags">
+          <span class="tag">Manual testing</span><span class="tag">Game testing</span><span class="tag">Bug reporting</span><span class="tag">Web testing</span><span class="tag">Usability</span>
+        </div>
+        <div class="notice">Portfolio je připravené jako startovní prezentace služeb. Před zveřejněním doplň skutečné zkušenosti, nástroje, ukázky práce a kontaktní údaje.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Kontakt</div>
+        <h2>Pojďme otestovat váš projekt.</h2>
+        <p>Napište mi, co potřebujete otestovat. Ozvu se s návrhem dalšího postupu.</p>
+      </div>
+      <div class="contact">
+        <div class="contact-panel">
+          <h3>Nikita Planin</h3>
+          <p class="muted">Software & Game Tester</p>
+          <div class="contact-item"><small>E-mail</small><strong><a href="mailto:groof890.bussiness@gmail.com">groof890.bussiness@gmail.com</a></strong></div>
+          <div class="contact-item"><small>Telefon</small><strong><a href="tel:+420775489956">775 489 956</a></strong></div>
+          <div class="contact-item"><small>LinkedIn</small><strong><a href="https://www.linkedin.com/in/nikita-planin-5367942ba/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nikita-planin-5367942ba ↗</a></strong></div>
+          <div class="contact-item"><small>Lokalita</small><strong>Česká republika · možnost online spolupráce</strong></div>
+        </div>
+        <div class="contact-panel">
+          <form id="contactForm">
+            <label>Vaše jméno<input id="senderName" type="text" placeholder="Jan Novák" required></label>
+            <label>Váš e-mail<input id="senderEmail" type="email" placeholder="jan@email.cz" required></label>
+            <label>Co potřebujete otestovat?<textarea id="message" placeholder="Napište pár informací o projektu..." required></textarea></label>
+            <button class="btn primary" type="submit">Připravit e-mail ↗</button>
+            <p class="form-note">Formulář otevře váš e-mailový program s připravenou zprávou. Po odeslání se otevře váš e-mailový program s vyplněnou zprávou.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="year"></span> Nikita Planin. Všechna práva vyhrazena.</span><a href="#home">Zpět nahoru ↑</a></div></footer>
+
+<script>
+  // DOPLŇ svůj skutečný e-mail, aby fungoval kontaktní formulář.
+  const contactEmail = "groof890.bussiness@gmail.com";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const menuButton = document.getElementById("menuButton");
+  const navlinks = document.getElementById("navlinks");
+  menuButton.addEventListener("click", () => {
+    const isOpen = navlinks.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    navlinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }));
+
+  document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.getElementById("senderName").value.trim();
+    const email = document.getElementById("senderEmail").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const subject = encodeURIComponent("Poptávka testování – " + name);
+    const body = encodeURIComponent("Jméno: " + name + "\nE-mail: " + email + "\n\nZpráva:\n" + message);
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+  });
+</script>
+</body>
+</html>
